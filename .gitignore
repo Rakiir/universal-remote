@@ -16,3 +16,5 @@ build/
 *.jks
 *.keystore
 keystore.properties
+# ...except the deliberately public test key used until real signing is set up
+!signing/test-release.jks
