@@ -13,6 +13,20 @@ plugins {
 // build is produced unsigned (see docs/BUILDING.md).
 val releaseKeystore: String? = System.getenv("UR_KEYSTORE_PATH")
 
+// The app version comes from the release tag: the release workflow passes
+// -PappVersion=1.2.3 for tag v1.2.3. versionCode is derived from it
+// (major * 1_000_000 + minor * 1_000 + patch) so every release installs as an
+// update over the previous one. Local builds without the property are 0.0.0-dev.
+val appVersion: String = (findProperty("appVersion") as String?)?.removePrefix("v") ?: "0.0.0-dev"
+val appVersionCode: Int = run {
+    val match = Regex("""^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$""").matchEntire(appVersion)
+        ?: throw GradleException("appVersion '$appVersion' must look like 1.2.3 or 1.2.3-beta1")
+    val (major, minor, patch) = match.destructured.toList().map { it.toInt() }
+    require(minor < 1000 && patch < 1000) { "minor and patch must be below 1000" }
+    // 0.0.0-dev still needs a positive versionCode.
+    maxOf(1, major * 1_000_000 + minor * 1_000 + patch)
+}
+
 android {
     namespace = "io.github.rakiir.universalremote"
     compileSdk = 36
@@ -21,8 +35,8 @@ android {
         applicationId = "io.github.rakiir.universalremote"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = appVersionCode
+        versionName = appVersion
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

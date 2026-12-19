@@ -64,9 +64,16 @@ uninstalling the test-signed app once (export your configuration first).
 
 To turn real signing on, add these repository secrets and set
 `RELEASE_SIGNING` to `"true"`: `UR_KEYSTORE_BASE64` (`base64 -w0 release.jks`),
-`UR_KEYSTORE_PASSWORD`, `UR_KEY_ALIAS`, `UR_KEY_PASSWORD`. Before tagging, bump
-`versionCode` and `versionName` in `app/build.gradle.kts` and work through
-[RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+`UR_KEYSTORE_PASSWORD`, `UR_KEY_ALIAS`, `UR_KEY_PASSWORD`. Before tagging, work
+through [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+
+### Versioning
+
+The release tag is the version. Tag `v1.2.3` (or `v1.2.3-beta1`) builds with
+`-PappVersion=1.2.3`, giving `versionName` `1.2.3` and `versionCode`
+`major * 1000000 + minor * 1000 + patch` (here 1002003). Each new tag must be
+higher than the last so phones accept it as an update. Builds without
+`-PappVersion` are `0.0.0-dev`.
 
 ### F-Droid
 
@@ -109,7 +116,7 @@ To reproduce a published release:
 ```sh
 git clone https://github.com/Rakiir/universal-remote.git && cd universal-remote
 git checkout vX.Y.Z
-./gradlew --no-build-cache clean :app:assembleRelease
+./gradlew --no-build-cache -PappVersion=X.Y.Z clean :app:assembleRelease
 sha256sum app/build/outputs/apk/release/app-release-unsigned.apk
 # Must match universal-remote-unsigned.apk in SHA256SUMS of that release.
 # Or compare against the signed APK, ignoring the signature:
