@@ -1,7 +1,12 @@
 name: Release
 
-# Push a tag like v0.1.0 to publish a GitHub Release with a signed APK.
-# Required repository secrets (Settings > Secrets and variables > Actions):
+# Push a tag like v0.1.0 to publish a GitHub Release.
+#
+# Signing is currently TURNED OFF (RELEASE_SIGNING below), so releases contain
+# only the unsigned APK. Android will not install an unsigned APK; to publish
+# installable releases, add the secrets below and set RELEASE_SIGNING to "true".
+#
+# Secrets used when signing is on (Settings > Secrets and variables > Actions):
 #   UR_KEYSTORE_BASE64   base64 of the release keystore (.jks)
 #   UR_KEYSTORE_PASSWORD
 #   UR_KEY_ALIAS
@@ -13,12 +18,16 @@ on:
 permissions:
   contents: read
 
+env:
+  # "true" signs the APK with the repository secrets; "false" publishes it unsigned.
+  RELEASE_SIGNING: "false"
+
 jobs:
   verify:
     uses: ./.github/workflows/ci.yml
 
   publish:
-    name: Build, sign and publish
+    name: Build, sign (if enabled) and publish
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -43,7 +52,15 @@ jobs:
       - name: Build unsigned release APK
         run: ./gradlew --no-build-cache :app:assembleRelease
 
+      - name: Package unsigned APK (signing turned off)
+        if: env.RELEASE_SIGNING != 'true'
+        run: |
+          cp app/build/outputs/apk/release/app-release-unsigned.apk dist/universal-remote-unsigned.apk
+          cp dist/universal-remote-unsigned.apk "dist/universal-remote-${GITHUB_REF_NAME}-unsigned.apk"
+          (cd dist && sha256sum *.apk > SHA256SUMS)
+
       - name: Sign
+        if: env.RELEASE_SIGNING == 'true'
         env:
           UR_KEYSTORE_BASE64: ${{ secrets.UR_KEYSTORE_BASE64 }}
           UR_KEYSTORE_PASSWORD: ${{ secrets.UR_KEYSTORE_PASSWORD }}
@@ -70,7 +87,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          NOTES=dist/RELEASE_CHECKLIST.md
+          if [ "$RELEASE_SIGNING" != "true" ]; then
+            { echo "> **Unsigned build.** Android will not install this APK until it is signed. It is published for testing and reproducibility checks."; echo; cat dist/RELEASE_CHECKLIST.md; } > dist/notes.md
+            NOTES=dist/notes.md
+          fi
           gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --verify-tag \
-            --notes-file dist/RELEASE_CHECKLIST.md \
-            dist/universal-remote.apk "dist/universal-remote-${GITHUB_REF_NAME}.apk" \
-            dist/universal-remote-unsigned.apk dist/SHA256SUMS dist/RELEASE_CHECKLIST.md dist/release-dependencies.txt
+            --notes-file "$NOTES" \
+            dist/*.apk dist/SHA256SUMS dist/RELEASE_CHECKLIST.md dist/release-dependencies.txt
