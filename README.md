@@ -45,7 +45,7 @@ Planned, only when the matching feature ships: `BLUETOOTH_CONNECT`/`BLUETOOTH_SC
 
 ## Install
 
-> Release signing is not set up yet, so releases currently contain only an unsigned APK, which Android will not install. The download link below starts working once signing is enabled (see [docs/BUILDING.md](docs/BUILDING.md#github-releases)). Until then, build a debug APK from source.
+> Early releases are signed with a public **test key** while the real release key is being set up. They install and update normally, but when the project switches to its real key you will need to uninstall the app once (export your configuration in Settings first, then import it again). See [docs/BUILDING.md](docs/BUILDING.md#github-releases).
 
 1. Download [universal-remote.apk](https://github.com/Rakiir/universal-remote/releases/latest/download/universal-remote.apk) from the latest release.
 2. Optionally verify it: `sha256sum universal-remote.apk` and compare with `SHA256SUMS` in the same release.

@@ -42,7 +42,9 @@ The build never reads key material from the repository.
 
 ### GitHub Releases
 
-`.github/workflows/release.yml` runs when a tag `v*` is pushed. It runs the full
+`.github/workflows/release.yml` runs when a tag `v*` is pushed, or when a
+release with a new `v*` tag is published from the GitHub website (Releases >
+Draft a new release; works from a phone). It runs the full
 CI and verification stage, re-runs the privacy checklist, builds the unsigned
 APK, signs it with `apksigner`, and publishes:
 
@@ -51,11 +53,17 @@ APK, signs it with `apksigner`, and publishes:
 - `universal-remote-unsigned.apk` (for reproducibility checks)
 - `SHA256SUMS`, `RELEASE_CHECKLIST.md`, `release-dependencies.txt`
 
-**Signing is currently turned off** (`RELEASE_SIGNING: "false"` near the top of
-`release.yml`). Tagged releases then publish only `universal-remote-unsigned.apk`
-and `universal-remote-<tag>-unsigned.apk`, which Android will not install, and the
-README's `universal-remote.apk` link will not resolve. To turn signing on, add
-these repository secrets and set `RELEASE_SIGNING` to `"true"`: `UR_KEYSTORE_BASE64` (`base64 -w0 release.jks`),
+**Real signing is currently turned off** (`RELEASE_SIGNING: "false"` near the
+top of `release.yml`). Until it is turned on, release APKs are signed with the
+**public test key** in `signing/test-release.jks` (password
+`universal-remote-test`, alias `test`), so they install normally. The key is
+deliberately public and offers no protection against tampered builds; it only
+exists so test releases can be installed and updated. Android only lets an app
+update to a build signed with the same key, so moving to the real key requires
+uninstalling the test-signed app once (export your configuration first).
+
+To turn real signing on, add these repository secrets and set
+`RELEASE_SIGNING` to `"true"`: `UR_KEYSTORE_BASE64` (`base64 -w0 release.jks`),
 `UR_KEYSTORE_PASSWORD`, `UR_KEY_ALIAS`, `UR_KEY_PASSWORD`. Before tagging, bump
 `versionCode` and `versionName` in `app/build.gradle.kts` and work through
 [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
