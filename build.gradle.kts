@@ -21,7 +21,9 @@ subprojects {
             require(gradle.startParameter.isWriteDependencyLocks) { "Run this task with --write-locks" }
         }
         doLast {
-            configurations.filter { it.isCanBeResolved }.forEach { it.resolve() }
+            // Graph resolution is enough to record lock state and avoids
+            // artifact-variant selection, which is ambiguous for some AGP test configurations.
+            configurations.filter { it.isCanBeResolved }.forEach { it.incoming.resolutionResult.allComponents }
         }
     }
 
