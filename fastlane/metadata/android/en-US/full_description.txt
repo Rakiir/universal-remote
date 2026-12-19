@@ -1,0 +1,21 @@
+Universal Remote controls the devices in your home directly over your own Wi-Fi.
+
+<b>Private by design</b>
+<ul>
+<li>No account, registration, API key or personal information</li>
+<li>No ads, tracking, analytics or telemetry</li>
+<li>No cloud: everything is stored on your phone</li>
+<li>Works without internet; it only talks to devices on your local network and refuses internet addresses</li>
+<li>No Google Play Services required</li>
+</ul>
+
+<b>Features</b>
+<ul>
+<li>Roku players and Roku TVs (local External Control Protocol)</li>
+<li>Any device with a simple local HTTP API, with your own commands</li>
+<li>Find devices on your network with SSDP and mDNS</li>
+<li>Custom remotes that combine buttons from several devices</li>
+<li>Activities that run several commands in a row</li>
+<li>Favorites, light and dark themes</li>
+<li>Export and import your configuration as JSON; credentials only with a password</li>
+</ul>

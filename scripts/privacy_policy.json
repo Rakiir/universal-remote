@@ -27,7 +27,7 @@
   ],
   "allowed_dependency_groups": [
     "androidx.", "org.jetbrains.kotlin", "org.jetbrains.kotlinx", "org.jetbrains:annotations",
-    "org.jspecify", "com.google.guava:listenablefuture", "com.google.guava:failureaccess", "com.google.guava:guava",
+    "org.jspecify", "com.squareup.okio", "com.google.guava:listenablefuture", "com.google.guava:failureaccess", "com.google.guava:guava",
     "com.google.errorprone", "com.google.j2objc", "org.checkerframework", "com.google.code.findbugs",
     "junit:junit", "org.hamcrest", "net.bytebuddy", "javax.inject", "com.squareup:javawriter"
   ],

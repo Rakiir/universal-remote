@@ -22,6 +22,7 @@ resolved runtime dependency tree.
 | Jetpack Compose (UI, Foundation, Material 3, Runtime) | `androidx.compose.*` | Apache-2.0 | User interface |
 | Room | `androidx.room`, `androidx.sqlite` | Apache-2.0 | Local database (uses Android's built-in SQLite, which is public domain) |
 | DataStore | `androidx.datastore` | Apache-2.0 | Preferences (includes a shaded copy of Protocol Buffers lite, BSD-3-Clause) |
+| Okio | `com.squareup.okio` | Apache-2.0 | File I/O used by DataStore; no network use |
 | AndroidX support libraries pulled in by the above (annotation, arch core, collection, concurrent, emoji2, profile installer, startup, tracing, versioned parcelable, etc.) | `androidx.*` | Apache-2.0 | Transitive |
 | Guava ListenableFuture | `com.google.guava:listenablefuture` | Apache-2.0 | Transitive (AndroidX); an empty marker artifact |
 | JSpecify | `org.jspecify` | Apache-2.0 | Nullability annotations (transitive) |
