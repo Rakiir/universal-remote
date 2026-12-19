@@ -1,0 +1,31 @@
+name: Update lockfiles
+
+# Regenerates gradle.lockfile files and Room schema exports and commits them
+# to the branch it runs on. Run it after changing gradle/libs.versions.toml.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-3v5aj4]  # TEMPORARY bootstrap, removed before merge
+
+permissions:
+  contents: write
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew resolveAndLockAll --write-locks
+      - run: ./gradlew :app:kspDebugKotlin
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A '**/gradle.lockfile' app/schemas
+          git diff --cached --quiet || git commit -m "Update dependency lockfiles and Room schemas"
+          git push

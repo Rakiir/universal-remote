@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": 1,
+  "protocols": [
+    {
+      "id": "roku-ecp",
+      "name": "Roku External Control Protocol",
+      "transport": "HTTP",
+      "defaultPort": 8060,
+      "discovery": [
+        {
+          "method": "SSDP",
+          "value": "roku:ecp"
+        }
+      ],
+      "requiresCredentials": false,
+      "allowsCustomCommands": true,
+      "description": "Roku's documented local HTTP control API. Commands go straight to the device on port 8060; no Roku account or cloud service is involved."
+    },
+    {
+      "id": "generic-http",
+      "name": "Custom local HTTP",
+      "transport": "HTTP",
+      "defaultPort": 80,
+      "discovery": [
+        {
+          "method": "MDNS",
+          "value": "_http._tcp."
+        }
+      ],
+      "requiresCredentials": false,
+      "allowsCustomCommands": true,
+      "description": "For devices with a simple local HTTP API. You define each command as 'METHOD /path'. An optional Authorization header value is stored encrypted on this phone."
+    },
+    {
+      "id": "demo",
+      "name": "Demo device",
+      "transport": "MOCK",
+      "requiresCredentials": false,
+      "allowsCustomCommands": true,
+      "description": "A pretend device inside the app. It makes no network connections and is useful for trying layouts and activities."
+    }
+  ],
+  "categories": [
+    {
+      "id": "tv",
+      "name": "Television"
+    },
+    {
+      "id": "streaming",
+      "name": "Streaming player"
+    },
+    {
+      "id": "audio",
+      "name": "Audio / receiver"
+    },
+    {
+      "id": "projector",
+      "name": "Projector"
+    },
+    {
+      "id": "media-server",
+      "name": "Media server"
+    },
+    {
+      "id": "lighting",
+      "name": "Lighting"
+    },
+    {
+      "id": "climate",
+      "name": "Climate"
+    },
+    {
+      "id": "other",
+      "name": "Other"
+    }
+  ],
+  "manufacturers": [
+    {
+      "id": "roku",
+      "name": "Roku",
+      "models": [
+        {
+          "id": "roku-player",
+          "name": "Roku streaming player or stick",
+          "categoryId": "streaming",
+          "protocolIds": [
+            "roku-ecp"
+          ],
+          "commandSetId": "roku-player",
+          "capabilities": [
+            "navigation",
+            "playback",
+            "volume",
+            "text-input"
+          ],
+          "notes": "Turn on 'Control by mobile apps' in the Roku's network settings."
+        },
+        {
+          "id": "roku-tv",
+          "name": "Roku TV (TCL, Hisense, Sharp and other brands)",
+          "categoryId": "tv",
+          "protocolIds": [
+            "roku-ecp"
+          ],
+          "commandSetId": "roku-tv",
+          "capabilities": [
+            "power",
+            "navigation",
+            "playback",
+            "volume",
+            "channels",
+            "inputs",
+            "text-input"
+          ],
+          "notes": "Turn on 'Control by mobile apps' in the TV's network settings. Power on over the network may require Fast TV Start."
+        }
+      ]
+    },
+    {
+      "id": "generic",
+      "name": "Generic / other",
+      "models": [
+        {
+          "id": "custom-http",
+          "name": "Custom local HTTP device",
+          "categoryId": "other",
+          "protocolIds": [
+            "generic-http"
+          ],
+          "capabilities": [
+            "custom-commands"
+          ],
+          "notes": "Add your own commands after creating the device."
+        }
+      ]
+    },
+    {
+      "id": "demo",
+      "name": "Demo",
+      "models": [
+        {
+          "id": "demo-tv",
+          "name": "Demo TV (no network)",
+          "categoryId": "tv",
+          "protocolIds": [
+            "demo"
+          ],
+          "commandSetId": "demo-basic",
+          "capabilities": [
+            "power",
+            "navigation",
+            "volume"
+          ]
+        }
+      ]
+    }
+  ],
+  "commandSets": [
+    {
+      "id": "roku-player",
+      "protocolId": "roku-ecp",
+      "commands": [
+        {
+          "id": "power-off",
+          "label": "Power off",
+          "payload": "PowerOff",
+          "group": "power"
+        },
+        {
+          "id": "home",
+          "label": "Home",
+          "payload": "Home",
+          "group": "navigation"
+        },
+        {
+          "id": "back",
+          "label": "Back",
+          "payload": "Back",
+          "group": "navigation"
+        },
+        {
+          "id": "up",
+          "label": "Up",
+          "payload": "Up",
+          "group": "navigation"
+        },
+        {
+          "id": "down",
+          "label": "Down",
+          "payload": "Down",
+          "group": "navigation"
+        },
+        {
+          "id": "left",
+          "label": "Left",
+          "payload": "Left",
+          "group": "navigation"
+        },
+        {
+          "id": "right",
+          "label": "Right",
+          "payload": "Right",
+          "group": "navigation"
+        },
+        {
+          "id": "select",
+          "label": "OK",
+          "payload": "Select",
+          "group": "navigation"
+        },
+        {
+          "id": "info",
+          "label": "Options",
+          "payload": "Info",
+          "group": "navigation"
+        },
+        {
+          "id": "replay",
+          "label": "Replay",
+          "payload": "InstantReplay",
+          "group": "playback"
+        },
+        {
+          "id": "rev",
+          "label": "Rewind",
+          "payload": "Rev",
+          "group": "playback"
+        },
+        {
+          "id": "play",
+          "label": "Play/Pause",
+          "payload": "Play",
+          "group": "playback"
+        },
+        {
+          "id": "fwd",
+          "label": "Fast forward",
+          "payload": "Fwd",
+          "group": "playback"
+        },
+        {
+          "id": "search",
+          "label": "Search",
+          "payload": "Search",
+          "group": "navigation"
+        },
+        {
+          "id": "vol-down",
+          "label": "Volume −",
+          "payload": "VolumeDown",
+          "group": "volume"
+        },
+        {
+          "id": "vol-up",
+          "label": "Volume +",
+          "payload": "VolumeUp",
+          "group": "volume"
+        },
+        {
+          "id": "mute",
+          "label": "Mute",
+          "payload": "VolumeMute",
+          "group": "volume"
+        }
+      ]
+    },
+    {
+      "id": "roku-tv",
+      "protocolId": "roku-ecp",
+      "commands": [
+        {
+          "id": "power-off",
+          "label": "Power off",
+          "payload": "PowerOff",
+          "group": "power"
+        },
+        {
+          "id": "power-on",
+          "label": "Power on",
+          "payload": "PowerOn",
+          "group": "power"
+        },
+        {
+          "id": "home",
+          "label": "Home",
+          "payload": "Home",
+          "group": "navigation"
+        },
+        {
+          "id": "back",
+          "label": "Back",
+          "payload": "Back",
+          "group": "navigation"
+        },
+        {
+          "id": "up",
+          "label": "Up",
+          "payload": "Up",
+          "group": "navigation"
+        },
+        {
+          "id": "down",
+          "label": "Down",
+          "payload": "Down",
+          "group": "navigation"
+        },
+        {
+          "id": "left",
+          "label": "Left",
+          "payload": "Left",
+          "group": "navigation"
+        },
+        {
+          "id": "right",
+          "label": "Right",
+          "payload": "Right",
+          "group": "navigation"
+        },
+        {
+          "id": "select",
+          "label": "OK",
+          "payload": "Select",
+          "group": "navigation"
+        },
+        {
+          "id": "info",
+          "label": "Options",
+          "payload": "Info",
+          "group": "navigation"
+        },
+        {
+          "id": "replay",
+          "label": "Replay",
+          "payload": "InstantReplay",
+          "group": "playback"
+        },
+        {
+          "id": "rev",
+          "label": "Rewind",
+          "payload": "Rev",
+          "group": "playback"
+        },
+        {
+          "id": "play",
+          "label": "Play/Pause",
+          "payload": "Play",
+          "group": "playback"
+        },
+        {
+          "id": "fwd",
+          "label": "Fast forward",
+          "payload": "Fwd",
+          "group": "playback"
+        },
+        {
+          "id": "search",
+          "label": "Search",
+          "payload": "Search",
+          "group": "navigation"
+        },
+        {
+          "id": "vol-down",
+          "label": "Volume −",
+          "payload": "VolumeDown",
+          "group": "volume"
+        },
+        {
+          "id": "vol-up",
+          "label": "Volume +",
+          "payload": "VolumeUp",
+          "group": "volume"
+        },
+        {
+          "id": "mute",
+          "label": "Mute",
+          "payload": "VolumeMute",
+          "group": "volume"
+        },
+        {
+          "id": "ch-up",
+          "label": "Channel +",
+          "payload": "ChannelUp",
+          "group": "channel"
+        },
+        {
+          "id": "ch-down",
+          "label": "Channel −",
+          "payload": "ChannelDown",
+          "group": "channel"
+        },
+        {
+          "id": "input-tuner",
+          "label": "TV tuner",
+          "payload": "InputTuner",
+          "group": "input"
+        },
+        {
+          "id": "input-hdmi1",
+          "label": "HDMI 1",
+          "payload": "InputHDMI1",
+          "group": "input"
+        },
+        {
+          "id": "input-hdmi2",
+          "label": "HDMI 2",
+          "payload": "InputHDMI2",
+          "group": "input"
+        },
+        {
+          "id": "input-hdmi3",
+          "label": "HDMI 3",
+          "payload": "InputHDMI3",
+          "group": "input"
+        },
+        {
+          "id": "input-av1",
+          "label": "AV",
+          "payload": "InputAV1",
+          "group": "input"
+        }
+      ]
+    },
+    {
+      "id": "demo-basic",
+      "protocolId": "demo",
+      "commands": [
+        {
+          "id": "power",
+          "label": "Power",
+          "payload": "Power",
+          "group": "power"
+        },
+        {
+          "id": "up",
+          "label": "Up",
+          "payload": "Up",
+          "group": "navigation"
+        },
+        {
+          "id": "down",
+          "label": "Down",
+          "payload": "Down",
+          "group": "navigation"
+        },
+        {
+          "id": "left",
+          "label": "Left",
+          "payload": "Left",
+          "group": "navigation"
+        },
+        {
+          "id": "right",
+          "label": "Right",
+          "payload": "Right",
+          "group": "navigation"
+        },
+        {
+          "id": "ok",
+          "label": "OK",
+          "payload": "Select",
+          "group": "navigation"
+        },
+        {
+          "id": "vol-up",
+          "label": "Volume +",
+          "payload": "VolumeUp",
+          "group": "volume"
+        },
+        {
+          "id": "vol-down",
+          "label": "Volume −",
+          "payload": "VolumeDown",
+          "group": "volume"
+        },
+        {
+          "id": "mute",
+          "label": "Mute",
+          "payload": "Mute",
+          "group": "volume"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "_comment": "Privacy rules enforced by scripts/verify_privacy.py in CI and before every release. Changing this file needs a reviewed justification in the pull request.",
+  "allowed_permissions": [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE"
+  ],
+  "allowed_permission_suffixes": [
+    ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "denied_dependency_patterns": [
+    "com.google.firebase", "com.google.android.gms", "com.google.android.play", "com.google.android.ump",
+    "com.google.ads", "com.google.android.ads", "com.google.mlkit", "com.android.installreferrer",
+    "com.crashlytics", "io.fabric", "io.sentry", "com.bugsnag", "ch.acra", "com.instabug", "com.datadoghq",
+    "com.newrelic", "com.appdynamics", "com.microsoft.appcenter", "com.raygun", "com.rollbar",
+    "com.facebook", "com.meta", "com.amplitude", "com.mixpanel", "com.segment", "io.segment",
+    "com.flurry", "com.appsflyer", "com.adjust", "io.branch", "com.kochava", "com.singular",
+    "com.onesignal", "com.urbanairship", "com.braze", "com.appboy", "com.clevertap", "com.leanplum",
+    "com.heapanalytics", "io.heap", "com.posthog", "io.countly", "ly.count", "org.matomo", "org.piwik",
+    "com.yandex", "com.huawei.hms", "com.huawei.agconnect", "com.applovin", "com.unity3d.ads",
+    "com.ironsource", "com.chartboost", "com.vungle", "com.inmobi", "com.mopub", "com.startapp",
+    "com.tapjoy", "com.fyber", "com.smaato", "com.criteo", "com.taboola", "com.outbrain",
+    "com.supabase", "io.github.jan-tennert.supabase", "io.realm", "com.parse", "com.backendless",
+    "com.aws.amplify", "com.amplifyframework", "com.amazonaws", "com.auth0", "com.okta",
+    "com.revenuecat", "com.android.billingclient", "io.intercom", "com.zendesk", "com.helpshift",
+    "com.smartlook", "io.embrace", "com.uxcam", "com.hotjar", "com.fullstory", "com.contentsquare",
+    "com.statsig", "com.launchdarkly", "io.split", "com.optimizely", "com.github.anrwatchdog"
+  ],
+  "allowed_dependency_groups": [
+    "androidx.", "org.jetbrains.kotlin", "org.jetbrains.kotlinx", "org.jetbrains:annotations",
+    "org.jspecify", "com.google.guava:listenablefuture", "com.google.guava:failureaccess", "com.google.guava:guava",
+    "com.google.errorprone", "com.google.j2objc", "org.checkerframework", "com.google.code.findbugs",
+    "junit:junit", "org.hamcrest", "net.bytebuddy", "javax.inject", "com.squareup:javawriter"
+  ],
+  "allowed_url_hosts": [
+    "schemas.android.com", "www.w3.org", "localhost", "127.0.0.1"
+  ],
+  "sensitive_log_words": [
+    "password", "passwd", "secret", "token", "credential", "authorization", "apikey", "api_key", "passphrase"
+  ]
+}

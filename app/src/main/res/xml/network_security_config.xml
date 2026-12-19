@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Many home devices (for example Roku ECP on port 8060) only speak plain HTTP on
+  the local network, so cleartext must be allowed. Whether a destination is
+  local is enforced in code by LocalNetworkPolicy before any socket is opened;
+  public internet hosts are refused regardless of protocol.
+  Only system CAs are trusted: user-installed CAs cannot intercept HTTPS.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
