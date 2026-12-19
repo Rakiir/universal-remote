@@ -51,7 +51,11 @@ APK, signs it with `apksigner`, and publishes:
 - `universal-remote-unsigned.apk` (for reproducibility checks)
 - `SHA256SUMS`, `RELEASE_CHECKLIST.md`, `release-dependencies.txt`
 
-Add these repository secrets first: `UR_KEYSTORE_BASE64` (`base64 -w0 release.jks`),
+**Signing is currently turned off** (`RELEASE_SIGNING: "false"` near the top of
+`release.yml`). Tagged releases then publish only `universal-remote-unsigned.apk`
+and `universal-remote-<tag>-unsigned.apk`, which Android will not install, and the
+README's `universal-remote.apk` link will not resolve. To turn signing on, add
+these repository secrets and set `RELEASE_SIGNING` to `"true"`: `UR_KEYSTORE_BASE64` (`base64 -w0 release.jks`),
 `UR_KEYSTORE_PASSWORD`, `UR_KEY_ALIAS`, `UR_KEY_PASSWORD`. Before tagging, bump
 `versionCode` and `versionName` in `app/build.gradle.kts` and work through
 [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
