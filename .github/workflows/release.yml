@@ -62,7 +62,8 @@ jobs:
           python3 scripts/verify_privacy.py --deps-report dist/release-dependencies.txt --checklist dist/RELEASE_CHECKLIST.md
 
       - name: Build unsigned release APK
-        run: ./gradlew --no-build-cache :app:assembleRelease
+        # The tag (v1.2.3) sets versionName 1.2.3 and its versionCode.
+        run: ./gradlew --no-build-cache -PappVersion="${GITHUB_REF_NAME#v}" :app:assembleRelease
 
       - name: Sign with the public test key (real signing turned off)
         if: env.RELEASE_SIGNING != 'true'

@@ -19,7 +19,7 @@ Release. A release must not be published unless every item is ticked.
 
 ## Manual
 
-- [ ] `versionCode` and `versionName` bumped in `app/build.gradle.kts`
+- [ ] New tag is higher than the previous release (the tag sets `versionName` and `versionCode`)
 - [ ] `THIRD_PARTY_LICENSES.md` lists every runtime dependency in `release-dependencies.txt`
 - [ ] README permission table matches the merged manifest
 - [ ] Any new device definitions have a redistributable source noted in the PR

@@ -84,8 +84,8 @@ Release APKs are built so that anyone can rebuild them from the tagged source an
 To verify a published release yourself:
 
 ```sh
-git checkout v0.1.0                                   # the release tag
-./gradlew --no-build-cache clean :app:assembleRelease  # with JDK 17
+git checkout v0.3.0                                   # the release tag
+./gradlew --no-build-cache -PappVersion=0.3.0 clean :app:assembleRelease  # with JDK 17; version = tag without "v"
 # Compare everything except the signature with the published APK:
 pip install apksigcopier
 apksigcopier compare --unsigned universal-remote.apk app/build/outputs/apk/release/app-release-unsigned.apk && echo "Reproduced"
